@@ -1,0 +1,258 @@
+{
+  "lang": "en",
+  "name": "English",
+  "nav": {
+    "home": "Overview",
+    "privacy": "Privacy",
+    "support": "Support"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "navigation": "Main navigation",
+    "language": "Language",
+    "toc": "On this page",
+    "updated": "Last updated",
+    "contact": "Email support",
+    "read_privacy": "Read the privacy policy",
+    "footer": "An independent companion app by 17ClassDeveloper. Not affiliated with or endorsed by SharkRF. SharkRF and openSPOT are trademarks of their respective owners.",
+    "back": "Back to overview"
+  },
+  "home": {
+    "title": "Your hotspot. A clearer view.",
+    "description": "An independent iPhone and iPad companion for compatible openSPOT hotspots. Follow calls, manage talkgroups and listen on supported hardware.",
+    "eyebrow": "FOR IPHONE & IPAD · OPENSPOT COMPANION",
+    "intro": "Keep your radio activity in view. SharkRF Radio brings live hotspot status, recent calls and your favorite talkgroups into one focused console.",
+    "cta": "Connection help",
+    "caption": "App preview in Simplified Chinese, using demo data. Layout and available controls vary by device and version.",
+    "image_alt": "SharkRF Radio demo console showing hotspot status, talkgroup selection, recent calls and listening controls.",
+    "features_title": "Stay close to every call.",
+    "features": [
+      [
+        "A live view of your hotspot",
+        "See callsigns, talkgroup information, call duration and device status as your hotspot reports them. Recent calls help you catch up at a glance."
+      ],
+      [
+        "Your talkgroups, within reach",
+        "Use favorites, recent selections and direct number entry. Send a confirmed talkgroup change on supported DMR connectors and see the device response."
+      ],
+      [
+        "Listen on supported hardware",
+        "Play the hotspot’s received audio and adjust the local volume. Audio availability depends on the hotspot model, firmware and digital mode."
+      ],
+      [
+        "A console that fits your space",
+        "Move between the everyday console and a full-screen display. Responsive iPhone and iPad layouts, a keep-awake option and three interface languages suit different setups."
+      ]
+    ],
+    "connect_title": "From hotspot to console.",
+    "steps": [
+      [
+        "Join the same network",
+        "Connect your iPhone or iPad and hotspot to a reachable local network. Allow Local Network access when asked."
+      ],
+      [
+        "Choose your connection",
+        "Discover a device nearby, enter its IP address or hostname, or look up its UID. The camera can scan the UID label instead of typing it."
+      ],
+      [
+        "Make it your station view",
+        "Enter the hotspot’s web-interface password if required, open the console and select your preferred listening and display settings."
+      ]
+    ],
+    "requirements_title": "Before you connect",
+    "requirements": [
+      "Requires iOS 26 or iPadOS 26 or later and a compatible openSPOT hotspot for live use. Hardware is sold separately.",
+      "This version adapts to openSPOT2, openSPOT3, openSPOT4 and openSPOT4 Pro protocols. Feature availability varies with hardware and firmware; recognition of a model is not a guarantee of every feature.",
+      "The app enables listening for openSPOT3 and openSPOT4 Pro. The device must actually supply compatible web audio. Other models do not receive a listening guarantee.",
+      "No phone-microphone PTT is provided. A talkgroup change may cause the hotspot to send a short linking call; use only equipment and networks you are authorized to operate.",
+      "UID lookup locates your hotspot; it does not provide an internet audio relay or bypass local-network access."
+    ],
+    "languages": "English · 简体中文 · 繁體中文",
+    "privacy_title": "Your station stays yours.",
+    "privacy_text": "No app account, advertising SDK or third-party analytics SDK. Preferences stay on your device; device connections and optional UID lookup are explained in our privacy policy.",
+    "help_title": "Need a hand getting connected?",
+    "help_text": "Start with connection checks and answers to common audio, password and talkgroup questions."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "How SharkRF Radio handles device connections, local settings, audio, camera access and support requests.",
+    "summary": "SharkRF Radio works primarily between your iPhone or iPad and your hotspot. It does not require an app account or include advertising or third-party analytics SDKs. Optional UID lookup and support requests involve the services described below.",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Who we are and what this policy covers",
+        "paragraphs": [
+          "17ClassDeveloper develops and operates SharkRF Radio (com.17class.SharkRFRadio) and this information website. This policy covers the current iPhone and iPad app, this website and support communications. We are independent of SharkRF, the hardware manufacturer."
+        ]
+      },
+      {
+        "id": "local-data",
+        "title": "Information stored on your device",
+        "paragraphs": [
+          "The app saves recent device records (UID, address, name, model and last connection time), talkgroup favorites and recent selections, volume, listening preferences, keep-awake and display settings in local app storage. These are used to reconnect and restore your preferred setup, not uploaded to a developer-operated account service.",
+          "Device authentication tokens are saved in the iOS Keychain. If you choose to remember a device password, that password is also saved there. These items are configured for this device only. The app does not send device passwords to the developer or to the UID lookup service."
+        ]
+      },
+      {
+        "id": "connections",
+        "title": "Device connections and UID lookup",
+        "paragraphs": [
+          "Local discovery uses Bonjour and local network probing to find compatible hotspots. Direct connections send authentication and control requests to the device address you select and receive status, call data and, when enabled and supported, audio. The device can see the connecting phone or tablet’s network address.",
+          "Entering or scanning a UID for lookup sends that UID to https://www.sharkrf.link over HTTPS. The service also receives normal connection information, including your IP address. It returns device information such as model, hostname and local IP address. A saved UID may also be queried when reconnecting after a device address changes. Use local discovery or manually enter an address without a UID if you do not want to use this lookup service.",
+          "SharkRF operates the lookup service independently. Its service practices and retention are controlled by SharkRF; this app does not set its log-retention periods. Your hotspot and the radio network you configure may also process station identifiers and traffic under their own policies."
+        ]
+      },
+      {
+        "id": "calls-audio",
+        "title": "Call information and audio",
+        "paragraphs": [
+          "The hotspot may supply callsigns, radio IDs, operator names, city or country details, talkgroups, call times and device status. The app displays this information and keeps recent-call and callsign caches in memory for the session. It does not upload this call history to the developer.",
+          "Received audio is temporarily buffered for playback and the spectrum display. The current app does not create audio recordings, access the phone’s microphone or offer microphone PTT. Ending listening stops playback; disconnecting ends the device session. Displayed station location information comes from device-supplied data, not phone GPS."
+        ]
+      },
+      {
+        "id": "permissions",
+        "title": "Permissions and the device web page",
+        "paragraphs": [
+          "Local Network permission allows discovery and connection to your hotspot. Camera permission is optional and is used to read the UID barcode or QR code. Camera images are processed on the device; the app does not save or upload them. A decoded UID is sent to SharkRF only as part of the lookup described above. You can type the UID or address instead.",
+          "You can change Camera and Local Network access in the system’s privacy settings. Revoking Local Network access prevents local-device functions. The current app does not request access to your contacts, photo library, microphone or precise device location.",
+          "Opening the device’s own web interface uses an embedded browser with persistent website storage. The device page may store cookies, cache or other website data and make requests according to its own implementation. Closing that page resumes the app’s live device connection; it does not automatically erase website data."
+        ]
+      },
+      {
+        "id": "website-support",
+        "title": "Website visits and support requests",
+        "paragraphs": [
+          "This static website contains no advertising, analytics scripts or tracking cookies set by us. When served through GitHub Pages, GitHub processes web requests, including IP address and request metadata, under its own privacy statement.",
+          "If you open a GitHub issue, your GitHub username, message and attachments are public. A GitHub account is needed to submit an issue, but not to use the app or read this website. Do not post passwords, authentication tokens, full device UIDs or unnecessary personal information. Use email for private requests.",
+          "If you email support, we receive your email address and the message, screenshots or diagnostic details you choose to send. We use support information to answer your request, investigate problems and handle privacy requests. Our support mailbox is hosted by Gmail, so Google also processes mail under its applicable terms."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Retention, deletion and your choices",
+        "paragraphs": [
+          "Preferences and device records remain until you change or remove them or delete the app’s local data. Long-press a recent device and choose Remove to remove that recent-device record. This action does not remove its Keychain credentials. Call caches and audio buffers are temporary; reconnecting to a new device resets call state, and app termination releases in-memory data.",
+          "Deleting the app removes its app container, including preferences and embedded website data; device backups may retain earlier copies under your system settings. Keychain items can survive app deletion. Do not rely on uninstalling or removing a recent device to erase saved credentials. The current version has no dedicated control to erase all stored credentials. To revoke access, change the hotspot’s password and invalidate sessions using the device’s own controls; contact us for help.",
+          "We keep support correspondence for as long as needed to resolve and follow up on the request, maintain relevant support records or meet legal obligations. You can request deletion by email. Public issues and attachments remain visible until edited or deleted under GitHub’s rules. Third-party service logs and email-provider copies follow those providers’ retention policies; we cannot delete records held independently by them."
+        ]
+      },
+      {
+        "id": "sharing-security",
+        "title": "Purposes, sharing and security",
+        "paragraphs": [
+          "We use information to provide requested device features, remember settings, respond to support and protect service reliability. We do not sell personal information, use it for targeted advertising or track users across other companies’ apps and websites. The services described above receive only the information involved in the connection or communication you use. We may disclose support information where required by law.",
+          "UID lookups use HTTPS, and saved credentials use the operating system’s Keychain protection. Device-local connections can use unencrypted HTTP or WebSocket, depending on the device address and firmware. Use a trusted network and do not expose the device’s management interface to the public internet. No storage or transmission method is completely secure.",
+          "GitHub, Google, SharkRF and your selected radio-network providers may process information in countries other than your own. Their independently operated services have their own privacy terms."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Privacy requests and children",
+        "paragraphs": [
+          "Depending on applicable law, you may have rights to access, correct, delete or restrict processing of personal information. Contact us using the email below. We can assist with information we hold and explain where a request must go to a device or service provider. We cannot remotely read or erase your local app data.",
+          "The app is a general-purpose tool for radio operators and is not directed to children. We do not knowingly solicit children’s personal information. Contact us if you believe a child has sent personal information through support."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Changes and contact",
+        "paragraphs": [
+          "We will update this page if features or data practices change. The date above identifies this version. For privacy questions or requests, contact 17ClassDeveloper at the email address below."
+        ]
+      }
+    ],
+    "providers_title": "Related service policies",
+    "providers": [
+      "SharkRF privacy policy",
+      "GitHub privacy statement",
+      "Google privacy policy"
+    ]
+  },
+  "support": {
+    "title": "Technical Support",
+    "description": "Connection help, listening requirements and troubleshooting for SharkRF Radio on iPhone and iPad.",
+    "summary": "Start with the checks below, then open a GitHub issue for app problems, feedback or feature requests. English, Simplified Chinese and Traditional Chinese are welcome.",
+    "issue_cta": "Open a GitHub issue",
+    "issue_note": "Issues are public. A GitHub account is required to submit one. For privacy requests, sensitive details or help without a GitHub account, use email instead.",
+    "email_note": "Include “SharkRF Radio” in the subject. Use this address for privacy requests and information that should not be public.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Before you connect",
+        "paragraphs": [
+          "Use iOS 26 or iPadOS 26 or later. Power on your hotspot and make sure it and your phone or tablet can reach each other on the local network. Keep the app and device firmware current."
+        ],
+        "items": [
+          "Allow Local Network access in system settings.",
+          "Try local discovery or enter the device’s IP address or hostname.",
+          "For UID lookup, check the eight hexadecimal characters (0–9, A–F) on the device label. Lookup also needs internet access.",
+          "If the device asks for a password, enter its web-interface password, not your Wi-Fi or Apple Account password."
+        ]
+      },
+      {
+        "id": "not-found",
+        "title": "The device cannot be found or connected",
+        "paragraphs": [
+          "Confirm that the hotspot has joined the correct network. Guest Wi-Fi and client isolation can prevent devices from communicating. Check whether a VPN or firewall is blocking local access. Try the device’s current IP address directly and open that address in a browser to confirm reachability.",
+          "If sharkrf.link cannot find a UID, check the label and make sure the hotspot is online. If lookup is rate-limited, wait before trying again. UID lookup is not a remote-access relay; finding a UID does not make a device on another private network reachable."
+        ]
+      },
+      {
+        "id": "audio",
+        "title": "Connected, but no audio",
+        "paragraphs": [
+          "The app enables listening on openSPOT3 and openSPOT4 Pro. Playback still depends on firmware, the active digital mode and whether the device supplies compatible web audio. openSPOT4 without Pro is not offered audio playback by the app.",
+          "Turn listening on, check both app and system volume, verify the speaker or Bluetooth output route, and wait for an incoming call. Check whether the device’s own web interface can play the same traffic. Some digital modes do not supply playable audio.",
+          "This app does not provide phone-microphone PTT. Listening and talkgroup-linking commands are separate features."
+        ]
+      },
+      {
+        "id": "session",
+        "title": "The live session pauses or is taken over",
+        "paragraphs": [
+          "A hotspot may allow only one live client. Opening its web interface in the app intentionally pauses the native console; closing it resumes the connection. A browser or another client can also take over the session. Close the other client, then reconnect. Reconnecting may disconnect that other client."
+        ]
+      },
+      {
+        "id": "talkgroups",
+        "title": "A talkgroup switch is pending or unconfirmed",
+        "paragraphs": [
+          "Talkgroup switching uses the device’s quick-call command on supported DMR connectors. It is not available for every mode or network. The request can cause a short linking call, so confirm only when you intend to change the hotspot’s network connection.",
+          "A sent request is not always a confirmed link. Wait for the device’s response, check its connector and server status, and avoid repeated rapid commands. “Last heard” is the talkgroup reported for a call and is not a complete list of active links.",
+          "In BrandMeister mode, TG4000 requests clearing this hotspot’s dynamic and auto-static links. It does not mean clearing just one independent timeslot. Check the device and network configuration if the result differs from your expectation."
+        ]
+      },
+      {
+        "id": "passwords",
+        "title": "Passwords, saved devices and privacy",
+        "paragraphs": [
+          "If authentication fails, confirm the current device web-interface password. A remembered password may become invalid after you change it on the hotspot. Enter the new password when prompted.",
+          "Long-press a recent device and choose Remove to remove that entry. This does not delete Keychain credentials, and uninstalling the app may leave Keychain items behind. To revoke access, change the device password and invalidate its sessions using the device controls. See the privacy policy for storage and deletion details."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "What to include in a support request",
+        "items": [
+          "App version, iPhone or iPad model and iOS/iPadOS version.",
+          "Hotspot model and firmware version, digital mode and connector type.",
+          "The connection method used: discovery, manual address or UID lookup.",
+          "Steps to reproduce, what you expected and the actual error message.",
+          "A screenshot if useful, with passwords, tokens, full UIDs, addresses and other personal details removed."
+        ],
+        "paragraphs": [
+          "Please do not send passwords or authentication tokens. We do not need remote access to your hotspot for an initial report. Issues and attachments are public; use email for personal or sensitive requests. There is no guaranteed response time; include enough detail to help us investigate."
+        ]
+      },
+      {
+        "id": "hardware",
+        "title": "App support and manufacturer support",
+        "paragraphs": [
+          "17ClassDeveloper handles this app’s interface, connection behavior and privacy questions. SharkRF handles its hardware, firmware, warranty and independently operated services. This app is not an official SharkRF product. Use equipment only with the permissions and licenses required in your jurisdiction."
+        ]
+      }
+    ],
+    "manual": "SharkRF device manuals"
+  }
+}
