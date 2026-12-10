@@ -7,10 +7,10 @@
     "title": "熱點動態，清晰在握。",
     "description": "適用於 iPhone 和 iPad 的獨立 openSPOT 配套 App，查看通聯、管理通話群組，並在支援的裝置上收聽音訊。",
     "eyebrow": "IPHONE 與 IPAD · OPENSPOT 配套工具",
-    "intro": "讓電台活動一目了然。SharkRF Radio 將熱點即時狀態、最近通聯和常用通話群組匯聚在專注易讀的控制台中。",
+    "intro": "讓電台活動一目了然。SpotLink 將熱點即時狀態、最近通聯和常用通話群組匯聚在專注易讀的控制台中。",
     "cta": "查看連線指南",
     "caption": "簡體中文示範介面，使用模擬資料。版面與可用控制項會因裝置和版本而異。",
-    "image_alt": "SharkRF Radio 示範控制台，顯示熱點狀態、通話群組選擇、最近通聯和收聽控制項。",
+    "image_alt": "SpotLink 示範控制台，顯示熱點狀態、通話群組選擇、最近通聯和收聽控制項。",
     "features_title": "每次通聯，都盡在眼前。",
     "features": [
       ["熱點狀態，即時呈現", "查看熱點回報的呼號、通話群組、通聯時間與裝置狀態，透過最近通聯清單快速了解電台活動。"],
@@ -40,10 +40,10 @@
   },
   "privacy": {
     "title": "隱私權政策",
-    "description": "了解 SharkRF Radio 如何處理裝置連線、本機設定、音訊、相機存取和支援請求。",
-    "summary": "SharkRF Radio 主要在你的 iPhone 或 iPad 與熱點之間運作，無需註冊 App 帳號，不含廣告或第三方統計 SDK。選用的 UID 查詢和支援請求會涉及下文列出的服務。",
+    "description": "了解 SpotLink 如何處理裝置連線、本機設定、音訊、相機存取和支援請求。",
+    "summary": "SpotLink 主要在你的 iPhone 或 iPad 與熱點之間運作，無需註冊 App 帳號，不含廣告或第三方統計 SDK。選用的 UID 查詢和支援請求會涉及下文列出的服務。",
     "sections": [
-      {"id": "scope", "title": "營運方與適用範圍", "paragraphs": ["17ClassDeveloper 開發和營運 SharkRF Radio（com.17class.SharkRFRadio）及本資訊網站。本政策適用於目前 iPhone、iPad App、本網站和支援溝通。我們獨立於硬體製造商 SharkRF。"]},
+      {"id": "scope", "title": "營運方與適用範圍", "paragraphs": ["17ClassDeveloper 開發和營運 SpotLink（com.17class.SharkRFRadio）及本資訊網站。本政策適用於目前 iPhone、iPad App、本網站和支援溝通。我們獨立於硬體製造商 SharkRF。"]},
       {"id": "local-data", "title": "儲存在裝置上的資訊", "paragraphs": ["App 在本機儲存最近裝置記錄（UID、位址、名稱、型號、上次連線時間）、收藏及最近選擇的通話群組、音量、收聽偏好、保持螢幕開啟與顯示設定。這些資訊用於重新連線和恢復你的設定，不會上傳至開發者營運的帳號服務。", "裝置驗證權杖儲存在 iOS 鑰匙圈中。如果你選擇記住裝置密碼，密碼也會儲存在鑰匙圈中，並設定為僅供目前裝置使用。App 不會將裝置密碼傳送給開發者或 UID 查詢服務。"]},
       {"id": "connections", "title": "裝置連線與 UID 查詢", "paragraphs": ["本機探索使用 Bonjour 和區域網路探測尋找相容熱點。直接連線會向你選定的裝置位址傳送驗證與控制請求，並接收狀態、通聯資料，以及在啟用且受支援時接收音訊。熱點能夠看到連線的手機或平板的網路位址。", "輸入或掃描 UID 進行查詢時，App 會透過 HTTPS 將該 UID 傳送至 https://www.sharkrf.link。服務也會收到 IP 位址等一般連線資訊，並傳回裝置型號、主機名稱、本機 IP 位址等資訊。裝置位址變更後重新連線時，也可能使用已儲存的 UID 再次查詢。如果不希望使用該服務，可使用本機探索，或手動輸入不帶 UID 的裝置位址。", "UID 查詢服務由 SharkRF 獨立營運，其資料處理和保留期間由 SharkRF 決定，App 無法設定其日誌保留時間。熱點及你設定的無線電網路也可能依各自政策處理電台識別資料和通訊資料。"]},
       {"id": "calls-audio", "title": "通聯資訊與音訊", "paragraphs": ["熱點可能提供呼號、無線電 ID、操作員姓名、城市或國家資訊、通話群組、通聯時間和裝置狀態。App 顯示這些資訊，並在連線期間將最近通聯和呼號快取儲存在記憶體中，不會向開發者上傳該通聯歷史。", "接收到的音訊會暫時緩衝，用於播放和頻譜顯示。目前 App 不產生錄音檔案，不存取手機麥克風，也不提供麥克風 PTT。關閉收聽會停止播放，中斷連線會結束裝置工作階段。介面中的電台地理資訊來自裝置提供的資料，而非手機 GPS。"]},
@@ -59,11 +59,11 @@
   },
   "support": {
     "title": "技術支援",
-    "description": "SharkRF Radio 在 iPhone 和 iPad 上的連線指南、音訊要求與常見問題排查。",
+    "description": "SpotLink 在 iPhone 和 iPad 上的連線指南、音訊要求與常見問題排查。",
     "summary": "請先查看下方排查方法，再透過 GitHub Issues 提交 App 問題、回饋或功能建議。支援英語、簡體中文和繁體中文溝通。",
     "issue_cta": "提交 GitHub Issue",
     "issue_note": "Issue 內容公開，提交需要 GitHub 帳號。隱私權請求、敏感資訊或沒有 GitHub 帳號的使用者，請透過電子郵件聯絡。",
-    "email_note": "郵件主旨請包含「SharkRF Radio」。隱私權請求及不適合公開的資訊請寄至此信箱。",
+    "email_note": "郵件主旨請包含「SpotLink」。隱私權請求及不適合公開的資訊請寄至此信箱。",
     "sections": [
       {"id": "setup", "title": "連線前的檢查", "paragraphs": ["請使用 iOS 26、iPadOS 26 或以上版本。開啟熱點，確保熱點與手機或平板在區域網路中彼此可連線，並保持 App 和裝置韌體為目前版本。"], "items": ["在系統設定中允許區域網路存取。", "嘗試本機探索，或輸入裝置 IP 位址、主機名稱。", "使用 UID 查詢時，核對裝置標籤上的 8 位十六進位字元（0–9、A–F）；查詢還需要網際網路連線。", "如裝置要求密碼，請輸入其網頁管理密碼，而不是 Wi-Fi 密碼或 Apple 帳號密碼。"]},
       {"id": "not-found", "title": "找不到裝置或無法連線", "paragraphs": ["確認熱點已接入正確網路。訪客 Wi-Fi、用戶端隔離可能阻止裝置之間通訊；也請檢查 VPN 或防火牆是否攔截本機連線。嘗試直接輸入裝置目前 IP 位址，並在瀏覽器中開啟該位址以確認可連線性。", "如果 sharkrf.link 查不到 UID，請核對標籤並確保熱點連網。遇到查詢頻率限制時，請等待後重試。UID 查詢不是遠端存取中繼，查到 UID 並不會讓另一私人網路內的裝置自動可連線。"]},

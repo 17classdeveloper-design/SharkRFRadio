@@ -1,12 +1,12 @@
 # 文案依据与维护说明
 
-核对日期：2026-12-09。核对对象为 SharkRFRadio App 工程的**当前工作区**，其中存在尚未提交的 App 修改；网站描述不等同于已经发布的二进制版本。
+功能与隐私核对日期：2026-12-09；名称于 2026-12-10 根据 App 显示名统一为 SpotLink。核对对象为 App 工程的**当前工作区**，其中存在尚未提交的 App 修改；网站描述不等同于已经发布的二进制版本。
 
 ## 产品与隐私事实
 
 | 文案事实 | App 中的依据 |
 | --- | --- |
-| 显示名 SharkRF Radio；Bundle ID `com.17class.SharkRFRadio`；iPhone/iPad；最低系统 26.0 | `SharkRFRadio.xcodeproj/project.xcproj` |
+| 显示名 SpotLink；Bundle ID `com.17class.SharkRFRadio`；iPhone/iPad；最低系统 26.0 | `SharkRFRadio.xcodeproj/project.xcproj` |
 | UID 经 HTTPS 发往 `www.sharkrf.link/api/v1/uid/`；临时 URLSession | `Networking/SRFLinkLookupClient.m` |
 | 地址变化时可能再次使用已保存 UID 查询 | `Session/SRFSession.m` 的 `recoverAddressThenRetryWithPassword:` |
 | Bonjour、本地网络发现及本机网络地址检查 | `Networking/SRFLANDiscovery.m`、`SRFNetworkInfo.m`、`Info.plist` |

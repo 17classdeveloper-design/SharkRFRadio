@@ -7,10 +7,10 @@
     "title": "热点动态，清晰在握。",
     "description": "面向 iPhone 和 iPad 的独立 openSPOT 配套 App，查看通联、管理通话组，并在支持的设备上收听音频。",
     "eyebrow": "IPHONE 与 IPAD · OPENSPOT 配套工具",
-    "intro": "让电台活动一目了然。SharkRF Radio 将热点实时状态、最近通联和常用通话组汇聚在专注易读的控制台中。",
+    "intro": "让电台活动一目了然。SpotLink 将热点实时状态、最近通联和常用通话组汇聚在专注易读的控制台中。",
     "cta": "查看连接指南",
     "caption": "简体中文演示界面，使用模拟数据。布局与可用控件会因设备和版本而异。",
-    "image_alt": "SharkRF Radio 演示控制台，显示热点状态、通话组选择、最近通联和收听控件。",
+    "image_alt": "SpotLink 演示控制台，显示热点状态、通话组选择、最近通联和收听控件。",
     "features_title": "每次通联，都尽在眼前。",
     "features": [
       ["热点状态，实时呈现", "查看热点上报的呼号、通话组、通联时长与设备状态，通过最近通联列表快速了解电台活动。"],
@@ -40,10 +40,10 @@
   },
   "privacy": {
     "title": "隐私政策",
-    "description": "了解 SharkRF Radio 如何处理设备连接、本地设置、音频、相机访问和支持请求。",
-    "summary": "SharkRF Radio 主要在你的 iPhone 或 iPad 与热点之间工作，无需注册 App 账号，不含广告或第三方统计 SDK。可选的 UID 查询和支持请求会涉及下文列出的服务。",
+    "description": "了解 SpotLink 如何处理设备连接、本地设置、音频、相机访问和支持请求。",
+    "summary": "SpotLink 主要在你的 iPhone 或 iPad 与热点之间工作，无需注册 App 账号，不含广告或第三方统计 SDK。可选的 UID 查询和支持请求会涉及下文列出的服务。",
     "sections": [
-      {"id": "scope", "title": "运营方与适用范围", "paragraphs": ["17ClassDeveloper 开发和运营 SharkRF Radio（com.17class.SharkRFRadio）及本信息网站。本政策适用于当前 iPhone、iPad App、本网站和支持沟通。我们独立于硬件制造商 SharkRF。"]},
+      {"id": "scope", "title": "运营方与适用范围", "paragraphs": ["17ClassDeveloper 开发和运营 SpotLink（com.17class.SharkRFRadio）及本信息网站。本政策适用于当前 iPhone、iPad App、本网站和支持沟通。我们独立于硬件制造商 SharkRF。"]},
       {"id": "local-data", "title": "保存在设备上的信息", "paragraphs": ["App 在本地保存最近设备记录（UID、地址、名称、型号、上次连接时间）、收藏及最近选择的通话组、音量、收听偏好、屏幕常亮与显示设置。这些信息用于重新连接和恢复你的设置，不会上传至开发者运营的账号服务。", "设备认证令牌保存在 iOS 钥匙串中。如果你选择记住设备密码，密码也会保存在钥匙串中，并配置为仅供当前设备使用。App 不会将设备密码发送给开发者或 UID 查询服务。"]},
       {"id": "connections", "title": "设备连接与 UID 查询", "paragraphs": ["本地发现使用 Bonjour 和局域网探测寻找兼容热点。直接连接会向你选定的设备地址发送认证与控制请求，并接收状态、通联数据，以及在启用且受支持时接收音频。热点能够看到连接的手机或平板的网络地址。", "输入或扫描 UID 进行查询时，App 会通过 HTTPS 将该 UID 发送到 https://www.sharkrf.link。服务也会收到 IP 地址等常规连接信息，并返回设备型号、主机名、本地 IP 地址等信息。设备地址变化后重新连接时，也可能使用已保存的 UID 再次查询。如果不希望使用该服务，可使用本地发现，或手动输入不带 UID 的设备地址。", "UID 查询服务由 SharkRF 独立运营，其数据处理和保留期限由 SharkRF 决定，App 无法设定其日志保留时长。热点及你配置的无线电网络也可能依据各自政策处理电台标识和通信数据。"]},
       {"id": "calls-audio", "title": "通联信息与音频", "paragraphs": ["热点可能提供呼号、无线电 ID、操作员姓名、城市或国家信息、通话组、通联时间和设备状态。App 显示这些信息，并在会话期间将最近通联和呼号缓存保存在内存中，不会向开发者上传该通联历史。", "接收到的音频会临时缓冲，用于播放和频谱显示。当前 App 不生成录音文件，不访问手机麦克风，也不提供麦克风 PTT。关闭收听会停止播放，断开连接会结束设备会话。界面中的电台地理信息来自设备提供的数据，而非手机 GPS。"]},
@@ -59,11 +59,11 @@
   },
   "support": {
     "title": "技术支持",
-    "description": "SharkRF Radio 在 iPhone 和 iPad 上的连接指南、音频要求与常见问题排查。",
+    "description": "SpotLink 在 iPhone 和 iPad 上的连接指南、音频要求与常见问题排查。",
     "summary": "请先查看下方排查方法，再通过 GitHub Issues 提交 App 问题、反馈或功能建议。支持英语、简体中文和繁体中文沟通。",
     "issue_cta": "提交 GitHub Issue",
     "issue_note": "Issue 内容公开，提交需要 GitHub 账号。隐私请求、敏感信息或没有 GitHub 账号的用户，请通过邮箱联系。",
-    "email_note": "邮件主题请包含“SharkRF Radio”。隐私请求及不适合公开的信息请发送至此邮箱。",
+    "email_note": "邮件主题请包含“SpotLink”。隐私请求及不适合公开的信息请发送至此邮箱。",
     "sections": [
       {"id": "setup", "title": "连接前的检查", "paragraphs": ["请使用 iOS 26、iPadOS 26 或更高版本。开启热点，确保热点与手机或平板在局域网中相互可达，并保持 App 和设备固件为当前版本。"], "items": ["在系统设置中允许本地网络访问。", "尝试本地发现，或输入设备 IP 地址、主机名。", "使用 UID 查询时，核对设备标签上的 8 位十六进制字符（0–9、A–F）；查询还需要互联网连接。", "如设备要求密码，请输入其网页管理密码，而不是 Wi-Fi 密码或 Apple 账户密码。"]},
       {"id": "not-found", "title": "找不到设备或无法连接", "paragraphs": ["确认热点已接入正确网络。访客 Wi-Fi、客户端隔离可能阻止设备之间通信；也请检查 VPN 或防火墙是否拦截本地连接。尝试直接输入设备当前 IP 地址，并在浏览器中打开该地址以确认可达性。", "如果 sharkrf.link 查不到 UID，请核对标签并确保热点联网。遇到查询频率限制时，请等待后重试。UID 查询不是远程访问中继，查到 UID 并不会让另一私有网络内的设备自动可达。"]},

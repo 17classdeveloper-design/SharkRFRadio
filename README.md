@@ -1,6 +1,6 @@
-# SharkRF Radio 网站
+# SpotLink 网站
 
-用于 App Store Connect 的营销、隐私政策和技术支持静态页面。内容基于 SharkRFRadio App 工程的当前实现，参考 TraderMap 的多语言目录结构。
+用于 App Store Connect 的营销、隐私政策和技术支持静态页面。内容基于 SpotLink App 工程的当前实现，参考 TraderMap 的多语言目录结构。
 
 支持 **English、简体中文、繁體中文**，无需 Node.js 或第三方依赖；页面不依赖 JavaScript，不加载远程字体、分析脚本或跟踪 Cookie。
 

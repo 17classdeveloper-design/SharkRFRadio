@@ -34,7 +34,7 @@ def bullets(values):
 
 
 def mail_link(label=None, css='text-link'):
-    return f'<a class="{css}" href="mailto:{e(SITE["email"])}?subject=SharkRF%20Radio">{e(label or SITE["email"])}</a>'
+    return f'<a class="{css}" href="mailto:{e(SITE["email"])}?subject={quote(SITE["name"], safe="")}">{e(label or SITE["email"])}</a>'
 
 
 def write_page(path, title, description, content, lang='en', page=None, noindex=False):
@@ -75,12 +75,12 @@ def write_page(path, title, description, content, lang='en', page=None, noindex=
 <a class="skip" href="#main">{e(current['ui']['skip'])}</a>
 <div class="shell">
   <header class="site-header">
-    <a class="brand" href="{up}{page_path(lang)}"><img src="{up}assets/favicon.svg" width="38" height="38" alt=""><span>SharkRF <b>Radio</b></span></a>
+    <a class="brand" href="{up}{page_path(lang)}"><img src="{up}assets/favicon.svg" width="38" height="38" alt=""><span>{e(SITE['name'])}</span></a>
     <nav aria-label="{e(current['ui']['navigation'])}">{nav}</nav>
     {language_menu}
   </header>
   <main id="main">{content}</main>
-  <footer class="site-footer"><div><a class="footer-brand" href="{up}{page_path(lang)}">SharkRF Radio</a><p>{e(current['ui']['footer'])}</p></div><div><p>© 2026 {e(SITE['operator'])}</p>{mail_link()}<p><a href="{e(SITE['issues'])}">GitHub Issues</a></p></div></footer>
+  <footer class="site-footer"><div><a class="footer-brand" href="{up}{page_path(lang)}">{e(SITE['name'])}</a><p>{e(current['ui']['footer'])}</p></div><div><p>© 2026 {e(SITE['operator'])}</p>{mail_link()}<p><a href="{e(SITE['issues'])}">GitHub Issues</a></p></div></footer>
 </div>
 </body>
 </html>
@@ -99,7 +99,7 @@ def home(lang, data):
       <div class="hero-copy"><p class="eyebrow">{e(h['eyebrow'])}</p><h1>{e(h['title'])}</h1><p class="lede">{e(h['intro'])}</p><div class="actions"><a class="button primary" href="support/">{e(h['cta'])}</a><a class="button" href="privacy/">{e(data['nav']['privacy'])}</a></div><p class="locale-note">{e(h['languages'])}</p></div>
       <figure class="app-preview"><div class="sonar" aria-hidden="true"></div><img src="../assets/app-console.png" width="1206" height="2622" alt="{e(h['image_alt'])}" fetchpriority="high"><figcaption>{e(h['caption'])}</figcaption></figure>
     </section>
-    <section class="features section-space"><p class="eyebrow">SHARKRF RADIO</p><h2>{e(h['features_title'])}</h2><div class="feature-grid">{features}</div></section>
+    <section class="features section-space"><p class="eyebrow">{e(SITE['name'])}</p><h2>{e(h['features_title'])}</h2><div class="feature-grid">{features}</div></section>
     <section class="setup section-space"><h2>{e(h['connect_title'])}</h2><ol class="steps">{steps}</ol></section>
     <section class="requirements section-space"><div><p class="eyebrow">IPHONE / IPAD</p><h2>{e(h['requirements_title'])}</h2><span class="version-tag">iOS 26+ · iPadOS 26+</span></div><div>{bullets(h['requirements'])}</div></section>
     <section class="privacy-callout section-space"><div><h2>{e(h['privacy_title'])}</h2><p>{e(h['privacy_text'])}</p></div><a class="button" href="privacy/">{e(data['ui']['read_privacy'])}</a></section>
@@ -119,14 +119,14 @@ def document(lang, data, page):
         sections += f'<section class="document-section" id="{section["id"]}"><h2>{e(section["title"])}</h2>{body}</section>'
     intro = f'<div class="summary-box"><p>{e(d["summary"])}</p></div>'
     if page == 'support':
-        issue_url = SITE['issues'] + '/new?title=' + quote('[SharkRF Radio] ')
+        issue_url = SITE['issues'] + '/new?title=' + quote('[' + SITE['name'] + '] ')
         intro += f'<section class="contact-panel"><a class="button primary" href="{e(issue_url)}">{e(d["issue_cta"])}</a><p>{e(d["issue_note"])}</p>{mail_link()}<p class="small">{e(d["email_note"])}</p></section>'
         sections += f'<p class="resource-link"><a href="https://manuals.sharkrf.com/">{e(d["manual"])}</a> · <a href="../privacy/">{e(data["nav"]["privacy"])}</a></p>'
     else:
         sections += f'<div class="contact-panel">{mail_link()}<p><a href="../support/">{e(data["support"]["title"])}</a></p></div>'
         links = ''.join(f'<li><a href="{url}">{e(label)}</a></li>' for url, label in zip(POLICIES, d['providers']))
         sections += f'<section class="document-section"><h2>{e(d["providers_title"])}</h2><ul>{links}</ul></section>'
-    content = f'''<div class="document-heading"><p class="eyebrow">SHARKRF RADIO</p><h1>{e(d['title'])}</h1><p class="lede">{e(d['description'])}</p><p class="meta">{e(data['ui']['updated'])} <time datetime="{SITE['updated']}">{SITE['updated']}</time> · iPhone &amp; iPad</p></div>
+    content = f'''<div class="document-heading"><p class="eyebrow">{e(SITE['name'])}</p><h1>{e(d['title'])}</h1><p class="lede">{e(d['description'])}</p><p class="meta">{e(data['ui']['updated'])} <time datetime="{SITE['updated']}">{SITE['updated']}</time> · iPhone &amp; iPad</p></div>
     <div class="document-layout"><aside class="toc"><nav aria-label="{e(data['ui']['toc'])}"><p>{e(data['ui']['toc'])}</p>{toc}</nav></aside><div class="document-body">{intro}{sections}<a class="back-link" href="../">{e(data['ui']['back'])}</a></div></div>'''
     write_page(f'{lang}/{page}/index.html', d['title'], d['description'], content, lang, page)
 
@@ -137,9 +137,9 @@ def main():
         for page in ('privacy', 'support'):
             document(lang, data, page)
     languages = ''.join(f'<a class="language-card" lang="{d["lang"]}" href="{lang}/"><span>{e(d["name"])}</span><small>{e(d["nav"]["home"])} · {e(d["nav"]["privacy"])} · {e(d["nav"]["support"])}</small></a>' for lang, d in LANGS.items())
-    content = f'<section class="language-landing"><p class="eyebrow">IPHONE &amp; IPAD · OPENSPOT COMPANION</p><h1>SharkRF Radio</h1><p class="lede">Your hotspot. A clearer view.</p><p>Choose your language · <span lang="zh-Hans">选择语言</span> · <span lang="zh-Hant">選擇語言</span></p><div class="language-grid">{languages}</div></section>'
-    write_page('index.html', 'SharkRF Radio for iPhone and iPad', 'Product information, privacy policy and technical support in English, Simplified Chinese and Traditional Chinese.', content)
-    write_page('404.html', 'Page not found', 'Choose a language to return to SharkRF Radio.', f'<section class="language-landing"><p class="eyebrow">404</p><h1>Page not found</h1><p lang="zh-Hans">页面不存在，请选择语言返回。</p><p lang="zh-Hant">頁面不存在，請選擇語言返回。</p><p><a class="button primary" href="{BASE}/">SharkRF Radio</a></p></section>', noindex=True)
+    content = f'<section class="language-landing"><p class="eyebrow">IPHONE &amp; IPAD · OPENSPOT COMPANION</p><h1>{e(SITE["name"])}</h1><p class="lede">Your hotspot. A clearer view.</p><p>Choose your language · <span lang="zh-Hans">选择语言</span> · <span lang="zh-Hant">選擇語言</span></p><div class="language-grid">{languages}</div></section>'
+    write_page('index.html', SITE['name'] + ' for iPhone and iPad', 'Product information, privacy policy and technical support in English, Simplified Chinese and Traditional Chinese.', content)
+    write_page('404.html', 'Page not found', 'Choose a language to return to ' + SITE['name'] + '.', f'<section class="language-landing"><p class="eyebrow">404</p><h1>Page not found</h1><p lang="zh-Hans">页面不存在，请选择语言返回。</p><p lang="zh-Hant">頁面不存在，請選擇語言返回。</p><p><a class="button primary" href="{BASE}/">{e(SITE["name"])}</a></p></section>', noindex=True)
     # GitHub's custom 404 can run at any path depth: assets/navigation need absolute URLs.
     not_found = ROOT / '404.html'
     not_found.write_text(re.sub(r'(href|src)="(?!https:|mailto:|#)([^"]+)"', lambda m: f'{m[1]}="{BASE}/{m[2]}"', not_found.read_text()))

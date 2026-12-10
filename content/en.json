@@ -21,10 +21,10 @@
     "title": "Your hotspot. A clearer view.",
     "description": "An independent iPhone and iPad companion for compatible openSPOT hotspots. Follow calls, manage talkgroups and listen on supported hardware.",
     "eyebrow": "FOR IPHONE & IPAD · OPENSPOT COMPANION",
-    "intro": "Keep your radio activity in view. SharkRF Radio brings live hotspot status, recent calls and your favorite talkgroups into one focused console.",
+    "intro": "Keep your radio activity in view. SpotLink brings live hotspot status, recent calls and your favorite talkgroups into one focused console.",
     "cta": "Connection help",
     "caption": "App preview in Simplified Chinese, using demo data. Layout and available controls vary by device and version.",
-    "image_alt": "SharkRF Radio demo console showing hotspot status, talkgroup selection, recent calls and listening controls.",
+    "image_alt": "SpotLink demo console showing hotspot status, talkgroup selection, recent calls and listening controls.",
     "features_title": "Stay close to every call.",
     "features": [
       [
@@ -75,14 +75,14 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "description": "How SharkRF Radio handles device connections, local settings, audio, camera access and support requests.",
-    "summary": "SharkRF Radio works primarily between your iPhone or iPad and your hotspot. It does not require an app account or include advertising or third-party analytics SDKs. Optional UID lookup and support requests involve the services described below.",
+    "description": "How SpotLink handles device connections, local settings, audio, camera access and support requests.",
+    "summary": "SpotLink works primarily between your iPhone or iPad and your hotspot. It does not require an app account or include advertising or third-party analytics SDKs. Optional UID lookup and support requests involve the services described below.",
     "sections": [
       {
         "id": "scope",
         "title": "Who we are and what this policy covers",
         "paragraphs": [
-          "17ClassDeveloper develops and operates SharkRF Radio (com.17class.SharkRFRadio) and this information website. This policy covers the current iPhone and iPad app, this website and support communications. We are independent of SharkRF, the hardware manufacturer."
+          "17ClassDeveloper develops and operates SpotLink (com.17class.SharkRFRadio) and this information website. This policy covers the current iPhone and iPad app, this website and support communications. We are independent of SharkRF, the hardware manufacturer."
         ]
       },
       {
@@ -171,11 +171,11 @@
   },
   "support": {
     "title": "Technical Support",
-    "description": "Connection help, listening requirements and troubleshooting for SharkRF Radio on iPhone and iPad.",
+    "description": "Connection help, listening requirements and troubleshooting for SpotLink on iPhone and iPad.",
     "summary": "Start with the checks below, then open a GitHub issue for app problems, feedback or feature requests. English, Simplified Chinese and Traditional Chinese are welcome.",
     "issue_cta": "Open a GitHub issue",
     "issue_note": "Issues are public. A GitHub account is required to submit one. For privacy requests, sensitive details or help without a GitHub account, use email instead.",
-    "email_note": "Include “SharkRF Radio” in the subject. Use this address for privacy requests and information that should not be public.",
+    "email_note": "Include “SpotLink” in the subject. Use this address for privacy requests and information that should not be public.",
     "sections": [
       {
         "id": "setup",
