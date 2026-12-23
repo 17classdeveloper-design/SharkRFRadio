@@ -1,0 +1,259 @@
+{
+  "lang": "pt-BR",
+  "name": "Português (Brasil)",
+  "nav": {
+    "home": "Visão geral",
+    "privacy": "Privacidade",
+    "support": "Suporte"
+  },
+  "ui": {
+    "skip": "Ir para o conteúdo",
+    "navigation": "Navegação principal",
+    "language": "Idioma",
+    "toc": "Nesta página",
+    "updated": "Última atualização",
+    "contact": "Falar com o suporte por e-mail",
+    "read_privacy": "Ler a política de privacidade",
+    "footer": "Aplicativo independente desenvolvido pela 17ClassDeveloper, sem vínculo ou endosso da SharkRF. SharkRF e openSPOT são marcas de seus respectivos proprietários.",
+    "back": "Voltar à visão geral",
+    "not_found": "Página não encontrada"
+  },
+  "home": {
+    "title": "Seu hotspot em uma só tela.",
+    "description": "Um aplicativo independente para acompanhar hotspots openSPOT compatíveis no iPhone e no iPad. Veja as chamadas, gerencie grupos de conversação e ouça o áudio nos modelos compatíveis.",
+    "eyebrow": "Para iPhone e iPad · Aplicativo para openSPOT",
+    "intro": "O SpotLink reúne o status do hotspot em tempo real, as chamadas recentes e seus grupos de conversação favoritos em um único painel.",
+    "cta": "Ajuda para conectar",
+    "caption": "Tela em chinês simplificado com dados de demonstração. A disposição e os controles disponíveis variam conforme o aparelho e a versão.",
+    "image_alt": "Painel de demonstração do SpotLink com status do hotspot, seleção de grupos, chamadas recentes e controles de áudio.",
+    "features_title": "Acompanhe o movimento da sua estação.",
+    "features": [
+      [
+        "Seu hotspot em tempo real",
+        "Veja os indicativos, os grupos de conversação, a duração das chamadas e o status informado pelo hotspot. Consulte a lista de chamadas recentes para saber quem passou pela frequência."
+      ],
+      [
+        "Seus grupos sempre à mão",
+        "Escolha um favorito, volte a um grupo recente ou digite o número. Nos conectores DMR compatíveis, confirme a troca e acompanhe a resposta do equipamento."
+      ],
+      [
+        "Escuta em modelos compatíveis",
+        "Reproduza o áudio recebido pelo hotspot e regule o volume no seu aparelho. A reprodução depende do modelo, do firmware e do modo digital."
+      ],
+      [
+        "Um painel para sua estação",
+        "Alterne entre o painel e a tela cheia. O layout se adapta ao iPhone e ao iPad, e você pode manter a tela acesa."
+      ]
+    ],
+    "connect_title": "Do hotspot ao painel",
+    "steps": [
+      [
+        "Entre na mesma rede",
+        "Conecte o iPhone ou iPad e o hotspot a uma rede local em que possam se comunicar. Permita o acesso à rede local quando solicitado."
+      ],
+      [
+        "Escolha como se conectar",
+        "Procure equipamentos próximos, digite o endereço IP ou o nome do host ou faça uma consulta pelo UID. A câmera também pode ler o código da etiqueta."
+      ],
+      [
+        "Ajuste o painel",
+        "Se necessário, informe a senha da interface web do hotspot. Abra o painel e ajuste as preferências de áudio e exibição."
+      ]
+    ],
+    "requirements_title": "Antes de se conectar",
+    "requirements": [
+      "É necessário ter o iOS 26 ou iPadOS 26 ou posterior. Para acompanhar a atividade ao vivo, é preciso ter um hotspot openSPOT compatível, vendido separadamente.",
+      "Esta versão é compatível com os protocolos do openSPOT2, openSPOT3, openSPOT4 e openSPOT4 Pro. Os recursos dependem do hardware e do firmware. Reconhecer o modelo não garante todos os recursos.",
+      "A escuta está disponível no openSPOT3 e no openSPOT4 Pro quando o equipamento fornece áudio web compatível. Não há garantia de reprodução em outros modelos.",
+      "O aplicativo não oferece PTT pelo microfone do celular. A troca de grupo pode fazer o hotspot transmitir uma chamada curta de vinculação. Use apenas equipamentos e redes que você tem autorização para operar.",
+      "A consulta pelo UID localiza o hotspot. Ela não retransmite áudio pela internet nem contorna as restrições de acesso à rede local."
+    ],
+    "languages": "A interface do aplicativo está disponível em inglês, chinês simplificado e chinês tradicional.",
+    "privacy_title": "Suas preferências ficam no seu aparelho.",
+    "privacy_text": "Você não precisa criar uma conta. O aplicativo não inclui SDKs de publicidade nem de análise de terceiros. A política de privacidade explica as conexões e a consulta opcional pelo UID.",
+    "help_title": "Precisa de ajuda para se conectar?",
+    "help_text": "Confira as etapas de conexão e as respostas a dúvidas sobre áudio, senhas e grupos de conversação."
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "description": "Como o SpotLink lida com conexões a equipamentos, ajustes locais, áudio, acesso à câmera e solicitações de suporte.",
+    "summary": "O SpotLink funciona principalmente por meio da conexão entre seu iPhone ou iPad e o hotspot. O aplicativo não exige uma conta nem inclui publicidade ou SDKs de análise de terceiros. A consulta opcional pelo UID e o suporte envolvem os serviços descritos abaixo.",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Quem somos e a que se aplica esta política",
+        "paragraphs": [
+          "A 17ClassDeveloper desenvolve e mantém o SpotLink (com.17class.SharkRFRadio) e este site informativo. Esta política abrange a versão atual do aplicativo para iPhone e iPad, este site e as comunicações com o suporte. Somos independentes da SharkRF, fabricante do equipamento."
+        ]
+      },
+      {
+        "id": "local-data",
+        "title": "Dados armazenados no seu aparelho",
+        "paragraphs": [
+          "O aplicativo salva localmente os registros dos equipamentos recentes (UID, endereço, nome, modelo e horário da última conexão), os grupos favoritos e recentes, o volume e as preferências de escuta, exibição e manutenção da tela acesa. Esses dados permitem restabelecer a conexão e recuperar seus ajustes. Eles não são enviados a um serviço de contas da desenvolvedora.",
+          "Os tokens de autenticação do equipamento ficam nas Chaves do iOS. Se você optar por lembrar a senha do equipamento, ela também será salva ali. Esses itens são configurados para uso exclusivo neste aparelho. O aplicativo não envia senhas à desenvolvedora nem ao serviço de consulta pelo UID."
+        ]
+      },
+      {
+        "id": "connections",
+        "title": "Conexões e consulta pelo UID",
+        "paragraphs": [
+          "A descoberta local usa o Bonjour e faz verificações na rede local para encontrar hotspots compatíveis. Na conexão direta, o aplicativo envia solicitações de autenticação e controle ao endereço escolhido e recebe o status, os dados das chamadas e, quando disponível e ativado, o áudio. O equipamento pode identificar o endereço de rede do celular ou tablet conectado.",
+          "Quando você digita ou escaneia um UID para fazer uma consulta, o aplicativo o envia por HTTPS para https://www.sharkrf.link. O serviço também recebe informações usuais de conexão, inclusive seu endereço IP. A resposta pode incluir o modelo, o nome do host e o IP local do equipamento. Se o endereço mudar, o aplicativo poderá consultar novamente o UID salvo ao tentar se reconectar. Para dispensar esse serviço, use a descoberta local ou informe um endereço manualmente, sem o UID.",
+          "A SharkRF opera o serviço de consulta de forma independente e define suas práticas e os prazos de retenção dos registros. O aplicativo não controla esses prazos. Seu hotspot e a rede de rádio configurada também podem processar identificadores de estações e tráfego de acordo com as próprias políticas."
+        ]
+      },
+      {
+        "id": "calls-audio",
+        "title": "Informações de chamadas e áudio",
+        "paragraphs": [
+          "O hotspot pode fornecer indicativos, IDs de rádio, nomes de operadores, cidade ou país, grupos de conversação, horários das chamadas e status do equipamento. O aplicativo exibe essas informações e mantém em memória os dados de chamadas recentes e indicativos durante a sessão. O histórico de chamadas não é enviado à desenvolvedora.",
+          "O áudio recebido fica temporariamente na memória para reprodução e exibição do espectro. A versão atual não grava áudio, não acessa o microfone do celular e não oferece PTT pelo microfone. Desativar a escuta interrompe a reprodução. Desconectar encerra a sessão com o equipamento. A localização exibida para uma estação vem dos dados do hotspot, sem uso do GPS do celular."
+        ]
+      },
+      {
+        "id": "permissions",
+        "title": "Permissões e página web do equipamento",
+        "paragraphs": [
+          "A permissão de acesso à rede local permite localizar o hotspot e se conectar a ele. O acesso à câmera é opcional e permite ler o código de barras ou QR Code do UID. As imagens são processadas no aparelho, sem serem salvas ou enviadas pelo aplicativo. O UID lido só é enviado à SharkRF na consulta descrita acima. Você também pode digitar o UID ou o endereço.",
+          "Você pode alterar o acesso à câmera e à rede local nos ajustes de privacidade do sistema. Revogar o acesso à rede local impede o uso das funções de conexão local. A versão atual não pede acesso aos contatos, à biblioteca de fotos, ao microfone ou à localização precisa do aparelho.",
+          "A interface web do equipamento é aberta em um navegador integrado com armazenamento persistente. A página pode armazenar cookies, cache e outros dados de sites e fazer solicitações conforme sua implementação. Ao fechar a página, o aplicativo retoma a conexão em tempo real sem apagar automaticamente esses dados."
+        ]
+      },
+      {
+        "id": "website-support",
+        "title": "Visitas ao site e solicitações de suporte",
+        "paragraphs": [
+          "Este site estático não contém anúncios, scripts de análise ou cookies de rastreamento definidos por nós. Na hospedagem pelo GitHub Pages, o GitHub processa as solicitações web, inclusive o endereço IP e os metadados das solicitações, conforme sua declaração de privacidade.",
+          "Ao abrir uma issue no GitHub, seu nome de usuário, a mensagem e os anexos ficam públicos. Uma conta do GitHub é necessária apenas para enviar a issue. Você pode usar o aplicativo e ler o site sem uma conta. Não publique senhas, tokens de autenticação, UIDs completos ou dados pessoais desnecessários. Para assuntos privados, use o e-mail.",
+          "Se você enviar um e-mail ao suporte, receberemos seu endereço de e-mail e a mensagem, as capturas de tela ou os dados de diagnóstico que decidir compartilhar. Usamos essas informações para responder, investigar problemas e tratar solicitações de privacidade. Nosso e-mail de suporte é hospedado no Gmail, e o Google também processa as mensagens conforme os termos aplicáveis."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Retenção, exclusão e suas opções",
+        "paragraphs": [
+          "As preferências e os registros de equipamentos ficam salvos até que você os altere ou remova ou apague os dados locais do aplicativo. Toque e segure um equipamento recente e escolha “Remove” para excluir esse registro. As credenciais nas Chaves permanecem salvas. Os dados de chamadas e os buffers de áudio são temporários. Ao conectar outro equipamento, o aplicativo reinicia o estado das chamadas. Ao ser encerrado, libera os dados em memória.",
+          "Excluir o aplicativo remove seu armazenamento local, inclusive preferências e dados do navegador integrado. Dependendo dos ajustes do sistema, backups podem conter cópias anteriores. Itens das Chaves podem permanecer após a exclusão do aplicativo. Desinstalar o aplicativo ou remover um equipamento recente não garante a exclusão das credenciais. A versão atual não tem um controle específico para apagar todas elas. Para revogar o acesso, altere a senha do hotspot e invalide as sessões nos controles do equipamento. Entre em contato se precisar de ajuda.",
+          "Guardamos as comunicações de suporte pelo tempo necessário para resolver e acompanhar a solicitação, manter registros relevantes ou cumprir obrigações legais. Você pode pedir a exclusão por e-mail. Issues públicas e anexos continuam visíveis até serem editados ou excluídos conforme as regras do GitHub. Registros de terceiros e cópias mantidas por provedores de e-mail seguem as políticas de retenção de cada serviço. Não podemos excluir registros mantidos de forma independente por eles."
+        ]
+      },
+      {
+        "id": "sharing-security",
+        "title": "Finalidades, compartilhamento e segurança",
+        "paragraphs": [
+          "Usamos as informações para oferecer as funções solicitadas, lembrar seus ajustes, prestar suporte e manter a confiabilidade do serviço. Não vendemos dados pessoais, não os usamos em publicidade direcionada nem rastreamos usuários em aplicativos ou sites de outras empresas. Os serviços descritos recebem somente os dados envolvidos na conexão ou comunicação utilizada. Podemos divulgar informações de suporte quando a lei exigir.",
+          "As consultas pelo UID usam HTTPS, e as Chaves do sistema protegem as credenciais salvas. Dependendo do endereço e do firmware do equipamento, as conexões locais podem usar HTTP ou WebSocket sem criptografia. Use uma rede de confiança e não exponha a interface de gerenciamento do equipamento à internet pública. Nenhum método de armazenamento ou transmissão é totalmente seguro.",
+          "O GitHub, o Google, a SharkRF e os provedores de redes de rádio que você escolher podem processar dados em outros países. Esses serviços independentes têm seus próprios termos de privacidade."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Solicitações de privacidade e crianças",
+        "paragraphs": [
+          "Conforme a legislação aplicável, você pode ter direito a acessar, corrigir ou excluir dados pessoais ou limitar seu tratamento. Entre em contato pelo e-mail abaixo. Podemos ajudar com as informações que mantemos e indicar quando é necessário procurar o fabricante ou o prestador de serviço. Não podemos ler nem apagar remotamente os dados locais do aplicativo.",
+          "O aplicativo é uma ferramenta de uso geral para operadores de rádio e não é voltado a crianças. Não solicitamos intencionalmente dados pessoais de crianças. Fale conosco se acreditar que uma criança enviou dados pessoais ao suporte."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Alterações e contato",
+        "paragraphs": [
+          "Atualizaremos esta página se os recursos ou as práticas de tratamento de dados mudarem. A data acima identifica esta versão. Para dúvidas ou solicitações de privacidade, entre em contato com a 17ClassDeveloper pelo e-mail abaixo."
+        ]
+      }
+    ],
+    "providers_title": "Políticas dos serviços relacionados",
+    "providers": [
+      "Política de privacidade da SharkRF",
+      "Declaração de privacidade do GitHub",
+      "Política de privacidade do Google"
+    ]
+  },
+  "support": {
+    "title": "Suporte técnico",
+    "description": "Ajuda para conectar o SpotLink, verificar os requisitos de áudio e resolver problemas no iPhone e no iPad.",
+    "summary": "Comece pelas verificações abaixo. Para relatar problemas, enviar comentários ou sugerir recursos, abra uma issue no GitHub. Atendemos em inglês, chinês simplificado e chinês tradicional.",
+    "issue_cta": "Abrir uma issue no GitHub",
+    "issue_note": "As issues são públicas e exigem uma conta do GitHub para o envio. Use o e-mail para solicitações de privacidade, informações sensíveis ou atendimento sem uma conta do GitHub.",
+    "email_note": "Inclua “SpotLink” no assunto. Use este endereço para solicitações de privacidade e informações que devem permanecer em sigilo.",
+    "sections": [
+      {
+        "id": "setup",
+        "title": "Antes de se conectar",
+        "paragraphs": [
+          "Use o iOS 26 ou iPadOS 26 ou posterior. Ligue o hotspot e confirme que ele e o celular ou tablet conseguem se comunicar na rede local. Mantenha o aplicativo e o firmware do equipamento atualizados."
+        ],
+        "items": [
+          "Permita o acesso à rede local nos ajustes do sistema.",
+          "Tente a descoberta local ou digite o endereço IP ou o nome do host do equipamento.",
+          "Para consultar pelo UID, confira os oito caracteres hexadecimais (0–9, A–F) na etiqueta do equipamento. A consulta também exige acesso à internet.",
+          "Se o equipamento pedir uma senha, informe a da interface web dele. As senhas do Wi-Fi e da Conta Apple não servem para esse acesso."
+        ]
+      },
+      {
+        "id": "not-found",
+        "title": "Não consigo localizar o equipamento ou me conectar",
+        "paragraphs": [
+          "Confirme que o hotspot está na rede correta. Redes Wi-Fi de convidados e o isolamento de clientes podem impedir a comunicação entre os aparelhos. Veja se uma VPN ou um firewall está bloqueando o acesso local. Tente se conectar pelo IP atual do equipamento e abra esse endereço em um navegador para testar o acesso.",
+          "Se o sharkrf.link não encontrar o UID, confira a etiqueta e veja se o hotspot está online. Se tiver atingido o limite de consultas, aguarde antes de tentar novamente. A consulta pelo UID não retransmite a conexão. Localizar o UID de um equipamento em outra rede privada não garante acesso a ele."
+        ]
+      },
+      {
+        "id": "audio",
+        "title": "Consegui me conectar, mas não há áudio",
+        "paragraphs": [
+          "O aplicativo permite a escuta no openSPOT3 e no openSPOT4 Pro. A reprodução depende do firmware, do modo digital ativo e da disponibilidade de áudio web compatível no equipamento. O aplicativo não oferece reprodução de áudio no openSPOT4 sem Pro.",
+          "Ative a escuta, confira o volume do aplicativo e do sistema, verifique a saída de áudio selecionada (alto-falante ou Bluetooth) e aguarde uma chamada. Teste a reprodução da mesma transmissão na interface web do equipamento. Alguns modos digitais não fornecem áudio reproduzível.",
+          "O aplicativo não oferece PTT pelo microfone do celular. A escuta e os comandos de vinculação a grupos são funções separadas."
+        ]
+      },
+      {
+        "id": "session",
+        "title": "A sessão ao vivo pausa ou passa para outro cliente",
+        "paragraphs": [
+          "O hotspot pode permitir apenas um cliente ao vivo por vez. Abrir a interface web no aplicativo pausa o painel de propósito. Ao fechá-la, a conexão é retomada. Um navegador ou outro cliente também pode assumir a sessão. Feche o outro cliente e tente se reconectar. A reconexão pode desconectar esse cliente."
+        ]
+      },
+      {
+        "id": "talkgroups",
+        "title": "A troca de grupo está pendente ou sem confirmação",
+        "paragraphs": [
+          "Nos conectores DMR compatíveis, a troca de grupo usa o comando de chamada rápida do equipamento. O recurso não está disponível em todos os modos ou redes. A solicitação pode gerar uma chamada curta de vinculação. Confirme apenas se quiser alterar a conexão do hotspot à rede.",
+          "O envio da solicitação não garante que o vínculo foi estabelecido. Aguarde a resposta do equipamento e verifique o status do conector e do servidor. Evite repetir comandos em sequência rápida. “Last heard” indica o grupo informado para uma chamada e não mostra todos os vínculos ativos.",
+          "No modo BrandMeister, o TG4000 solicita a remoção dos vínculos dinâmicos e autoestáticos deste hotspot. A solicitação não se limita a um único intervalo de tempo (timeslot). Se o resultado for diferente do esperado, confira a configuração do equipamento e da rede."
+        ]
+      },
+      {
+        "id": "passwords",
+        "title": "Senhas, equipamentos salvos e privacidade",
+        "paragraphs": [
+          "Se a autenticação falhar, verifique a senha atual da interface web do equipamento. A senha salva pode deixar de funcionar depois de uma alteração no hotspot. Digite a nova senha quando solicitado.",
+          "Toque e segure um equipamento recente e escolha “Remove” para excluir o registro. As credenciais nas Chaves não são apagadas e podem permanecer após a desinstalação. Para revogar o acesso, altere a senha do equipamento e invalide as sessões nos controles dele. Consulte a política de privacidade para saber mais sobre armazenamento e exclusão."
+        ]
+      },
+      {
+        "id": "report",
+        "title": "O que incluir na solicitação de suporte",
+        "paragraphs": [
+          "Não envie senhas ou tokens de autenticação. Não precisamos de acesso remoto ao hotspot para o relato inicial. As issues e os anexos são públicos. Use o e-mail para assuntos pessoais ou sensíveis. Não há prazo garantido de resposta. Inclua detalhes suficientes para investigarmos o problema."
+        ],
+        "items": [
+          "Versão do aplicativo, modelo do iPhone ou iPad e versão do iOS ou iPadOS.",
+          "Modelo do hotspot, versão do firmware, modo digital e tipo de conector.",
+          "Método de conexão usado (descoberta local, endereço manual ou consulta pelo UID).",
+          "Passos para reproduzir o problema, resultado esperado e mensagem de erro exibida.",
+          "Se for útil, uma captura de tela sem senhas, tokens, UIDs completos, endereços ou outros dados pessoais."
+        ]
+      },
+      {
+        "id": "hardware",
+        "title": "Suporte do aplicativo e do fabricante",
+        "paragraphs": [
+          "A 17ClassDeveloper responde pelas questões de interface, conexão e privacidade do aplicativo. A SharkRF cuida do hardware, do firmware, da garantia e dos serviços que opera de forma independente. Este aplicativo não é um produto oficial da SharkRF. Use os equipamentos somente com as autorizações e licenças exigidas na sua região."
+        ]
+      }
+    ],
+    "manual": "Manuais dos equipamentos SharkRF"
+  }
+}

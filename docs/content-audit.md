@@ -22,7 +22,9 @@
 | quickcall 可能发出短呼；区分链接回执与最近听到；BrandMeister 不承诺独立双时隙 | `Session/SRFSession.m`、`Controllers/SRFConsoleViewController.m`、项目能力研究文档 |
 | 当前源码未发现广告 SDK、第三方分析 SDK 或开发者用户账号服务 | App 源码、项目依赖和网络地址核对；如版本新增 SDK 必须重新核对 |
 
-支持入口使用本仓库 GitHub Issues；公开邮箱 `17class.developer@gmail.com` 用于隐私请求及非公开沟通。公开仓库 API 已核实 `private: false`、`has_issues: true`。GitHub Pages 已启用并可公开访问根网址；内容更新后仍需确认三语页面部署成功。
+支持入口使用本仓库 GitHub Issues。公开邮箱 `17class.developer@gmail.com` 用于隐私请求及非公开沟通。公开仓库 API 已核实 `private: false`、`has_issues: true`。GitHub Pages 已启用并可公开访问根网址。
+
+2026-12-23 官网扩展至 10 种语言版本，包含独立的巴西葡萄牙语和欧洲葡萄牙语页面。App 的 `Resources/Localizable.xcstrings` 目前包含英语、简体中文和繁体中文。官网各语言首页均单独注明 App 的界面语言，支持页保留原有的沟通语言说明。
 
 ## 对外表述边界
 
@@ -35,11 +37,11 @@
 
 ## App Store Connect 提交前核对
 
-1. 启用公开 Pages，实际访问三语 9 个 URL 后再填入商店元数据。仓库 public 不等于 Pages 已启用。
+1. 部署后匿名访问 10 种语言的 30 个页面，确认网址可用后再填入商店元数据。
 2. 当前 App 源码未找到隐私政策网址入口，需在 App 内添加容易访问的链接。本次网站任务未改动 App。
 3. 针对最终构建单独填写 App Privacy；代码不能证明 SharkRF UID 服务的日志保留方式，不应直接认定满足 Apple 的“不收集”定义。向服务方确认需要披露的数据类别及用途。
-4. 当前 App 没有统一清除钥匙串凭据入口，政策已如实写明。后续如新增清除功能，同步更新三种语言的保留/删除说明。
-5. 三种语言采用相同段落结构与事实范围；App 功能、最低系统、联系渠道或服务提供方变化时同步维护。
+4. 当前 App 没有统一清除钥匙串凭据入口，政策已如实写明。后续如新增清除功能，同步更新全部语言的保留和删除说明。
+5. 各语言采用相同段落结构与事实范围。App 功能、界面语言、最低系统、联系渠道或服务提供方变化时同步维护。
 
 ## 官方参考
 

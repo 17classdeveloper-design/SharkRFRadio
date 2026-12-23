@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the three-language static site from reviewed content; no dependencies."""
+"""Generate the multilingual static site from the configured translations."""
 import json
 from html import escape
 from pathlib import Path
@@ -8,7 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = json.loads((ROOT / 'content/site.json').read_text())
-LANGS = {key: json.loads((ROOT / f'content/{key}.json').read_text()) for key in ('en', 'zh-hans', 'zh-hant')}
+LANGS = {key: json.loads((ROOT / f'content/{key}.json').read_text()) for key in SITE['locales']}
 BASE = SITE['base_url'].rstrip('/')
 POLICIES = ('https://www.sharkrf.com/privacy-policy/', 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'https://policies.google.com/privacy')
 
@@ -45,12 +45,13 @@ def write_page(path, title, description, content, lang='en', page=None, noindex=
     current = LANGS[lang]
     canonical = BASE + '/' + (page_path(lang, page) if page else path.replace('index.html', ''))
     alternates = ''
-    if page:
-        alternates = ''.join(f'<link rel="alternate" hreflang="{v["lang"]}" href="{BASE}/{page_path(k, page)}">' for k, v in LANGS.items())
-        alternates += f'<link rel="alternate" hreflang="x-default" href="{BASE}/{page_path("en", page)}">'
+    if not noindex:
+        alternates = ''.join(f'<link rel="alternate" hreflang="{v["lang"]}" href="{BASE}/{page_path(k, page or "home")}">' for k, v in LANGS.items())
+        default = page_path('en', page) if page in ('privacy', 'support') else ''
+        alternates += f'<link rel="alternate" hreflang="x-default" href="{BASE}/{default}">'
     nav = ''.join(f'<a{current_attr(k == page)} href="{up}{page_path(lang, k)}">{e(v)}</a>' for k, v in current['nav'].items())
     language_links = ''.join(f'<a lang="{v["lang"]}" href="{up}{page_path(k, page or "home")}"{current_attr(page and k == lang, "true")}>{e(v["name"])}</a>' for k, v in LANGS.items())
-    language_menu = f'<details class="language"><summary>{e(current["ui"]["language"])} · {e(current["name"])}</summary><div>{language_links}</div></details>'
+    language_menu = f'<details class="language"><summary><span>{e(current["ui"]["language"])} · </span>{e(current["name"])}</summary><div>{language_links}</div></details>'
     html = f'''<!doctype html>
 <html lang="{current['lang']}">
 <head>
@@ -137,9 +138,10 @@ def main():
         for page in ('privacy', 'support'):
             document(lang, data, page)
     languages = ''.join(f'<a class="language-card" lang="{d["lang"]}" href="{lang}/"><span>{e(d["name"])}</span><small>{e(d["nav"]["home"])} · {e(d["nav"]["privacy"])} · {e(d["nav"]["support"])}</small></a>' for lang, d in LANGS.items())
-    content = f'<section class="language-landing"><p class="eyebrow">IPHONE &amp; IPAD · OPENSPOT COMPANION</p><h1>{e(SITE["name"])}</h1><p class="lede">Your hotspot. A clearer view.</p><p>Choose your language · <span lang="zh-Hans">选择语言</span> · <span lang="zh-Hant">選擇語言</span></p><div class="language-grid">{languages}</div></section>'
-    write_page('index.html', SITE['name'] + ' for iPhone and iPad', 'Product information, privacy policy and technical support in English, Simplified Chinese and Traditional Chinese.', content)
-    write_page('404.html', 'Page not found', 'Choose a language to return to ' + SITE['name'] + '.', f'<section class="language-landing"><p class="eyebrow">404</p><h1>Page not found</h1><p lang="zh-Hans">页面不存在，请选择语言返回。</p><p lang="zh-Hant">頁面不存在，請選擇語言返回。</p><p><a class="button primary" href="{BASE}/">{e(SITE["name"])}</a></p></section>', noindex=True)
+    content = f'<section class="language-landing"><p class="eyebrow">IPHONE &amp; IPAD · OPENSPOT COMPANION</p><h1>{e(SITE["name"])}</h1><p class="lede">Choose your language</p><div class="language-grid">{languages}</div></section>'
+    write_page('index.html', 'Choose your language', 'Choose a language for product information, privacy and technical support for SpotLink on iPhone and iPad.', content)
+    recovery = ''.join(f'<a class="language-card" lang="{d["lang"]}" href="{lang}/"><span>{e(d["name"])}</span><small>{e(d["ui"]["not_found"])} · {e(d["ui"]["back"])}</small></a>' for lang, d in LANGS.items())
+    write_page('404.html', 'Page not found', 'Choose a language to return to ' + SITE['name'] + '.', f'<section class="language-landing"><h1>404</h1><div class="language-grid">{recovery}</div></section>', noindex=True)
     # GitHub's custom 404 can run at any path depth: assets/navigation need absolute URLs.
     not_found = ROOT / '404.html'
     not_found.write_text(re.sub(r'(href|src)="(?!https:|mailto:|#)([^"]+)"', lambda m: f'{m[1]}="{BASE}/{m[2]}"', not_found.read_text()))
@@ -147,7 +149,7 @@ def main():
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc><lastmod>{SITE["updated"]}</lastmod></url>\n' for url in urls) + '</urlset>\n')
     (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + '/sitemap.xml\n')
     (ROOT / '.nojekyll').touch()
-    print('Generated 9 localized pages, language selector, 404 and sitemap.')
+    print(f'Generated {len(urls) - 1} localized pages, language selector, 404 and sitemap.')
 
 
 if __name__ == '__main__':

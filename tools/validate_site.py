@@ -3,7 +3,7 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, urljoin
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +17,8 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.path = path
         self.ids, self.links, self.alternates = [], [], {}
+        self.language_links = []
+        self.cards = []
         self.h1 = 0
         self.lang = self.canonical = self.description = ''
         self.feed(path.read_text())
@@ -35,6 +37,12 @@ class Document(HTMLParser):
             self.canonical = a.get('href', '')
         if tag == 'link' and a.get('rel') == 'alternate':
             self.alternates[a.get('hreflang')] = a.get('href')
+        if tag == 'a' and 'lang' in a:
+            destination = (a['lang'], a.get('href', ''), a.get('aria-current'))
+            if 'language-card' in a.get('class', '').split():
+                self.cards.append(destination)
+            else:
+                self.language_links.append(destination)
         for key in ('href', 'src'):
             if key in a:
                 self.links.append(a[key])
@@ -44,15 +52,66 @@ class Document(HTMLParser):
             ERRORS.append(f'{self.path}: unexpected active or embedded third-party content')
 
 
+def check_translation(reference, translation, path):
+    """All headings, list items, privacy clauses and support steps must be present."""
+    if type(translation) is not type(reference):
+        ERRORS.append(f'{path}: wrong translation type')
+    elif isinstance(reference, dict):
+        if reference.keys() != translation.keys():
+            ERRORS.append(f'{path}: mismatched fields {reference.keys() ^ translation.keys()}')
+        for key in reference.keys() & translation.keys():
+            check_translation(reference[key], translation[key], f'{path}.{key}')
+    elif isinstance(reference, list):
+        if len(reference) != len(translation):
+            ERRORS.append(f'{path}: expected {len(reference)} items, got {len(translation)}')
+        for i, (a, b) in enumerate(zip(reference, translation)):
+            check_translation(a, b, f'{path}[{i}]')
+    elif not translation.strip() or (path.endswith('.id') and translation != reference):
+        ERRORS.append(f'{path}: empty text or inconsistent section identifier')
+
+
 def main():
+    locales = {key: json.loads((ROOT / f'content/{key}.json').read_text()) for key in SITE['locales']}
+    if len(locales) != len(SITE['locales']):
+        ERRORS.append('Duplicate locale in site configuration')
+    paths = {ROOT / 'index.html', ROOT / '404.html'}
+    for key, data in locales.items():
+        if data['lang'].lower() != key:
+            ERRORS.append(f'{key}: incorrect language tag')
+        check_translation(locales['en'], data, key)
+        paths.update(ROOT / key / folder / 'index.html' for folder in ('', 'privacy', 'support'))
     docs = {p.resolve(): Document(p) for p in ROOT.rglob('*.html')}
-    assert len(docs) == 11, f'Expected 11 HTML files, got {len(docs)}'
+    if paths != docs.keys():
+        raise SystemExit(f'Unexpected or missing pages: {paths ^ docs.keys()}')
+    public_urls = set()
     for path, doc in docs.items():
         label = path.relative_to(ROOT)
         if doc.h1 != 1 or not doc.lang or not doc.canonical or not doc.description:
             ERRORS.append(f'{label}: missing or invalid page metadata')
         if len(doc.ids) != len(set(doc.ids)):
             ERRORS.append(f'{label}: duplicate IDs')
+        route = label.as_posix().removesuffix('index.html')
+        canonical = BASE + '/' + route
+        if doc.canonical != canonical:
+            ERRORS.append(f'{label}: unexpected canonical URL')
+        if route != '404.html':
+            public_urls.add(canonical)
+        suffix = '/'.join(route.split('/')[1:])
+        current = route.partition('/')[0]
+        expected = {d['lang']: BASE + '/' + key + '/' + suffix for key, d in locales.items()}
+        menu = [(tag, urljoin(canonical, url), active) for tag, url, active in doc.language_links]
+        if menu != [(tag, url, 'true' if tag.lower() == current else None) for tag, url in expected.items()]:
+            ERRORS.append(f'{label}: language menu does not preserve the current page')
+        if route in ('', '404.html'):
+            cards = [(tag, urljoin(canonical, url)) for tag, url, _ in doc.cards]
+            if cards != list(expected.items()):
+                ERRORS.append(f'{label}: incorrect landing page links')
+        elif doc.lang != locales[current]['lang']:
+            ERRORS.append(f'{label}: incorrect document language')
+        if route != '404.html':
+            expected['x-default'] = BASE + ('/en/' + suffix if suffix else '/')
+            if doc.alternates != expected:
+                ERRORS.append(f'{label}: incorrect hreflang destinations')
         for href in doc.links:
             url = urlparse(href)
             if href.startswith(BASE + '/'):
@@ -70,25 +129,13 @@ def main():
                 ERRORS.append(f'{label}: broken link {href}')
             elif url.fragment and target in docs and unquote(url.fragment) not in docs[target].ids:
                 ERRORS.append(f'{label}: missing anchor {href}')
-    locales = {key: json.loads((ROOT / f'content/{key}.json').read_text()) for key in ('en', 'zh-hans', 'zh-hant')}
-    for lang, data in locales.items():
-        for page in ('home', 'privacy', 'support'):
-            suffix = '' if page == 'home' else page + '/'
-            doc = docs[ROOT / lang / suffix / 'index.html']
-            expected = {other['lang']: BASE + '/' + key + '/' + suffix for key, other in locales.items()}
-            expected['x-default'] = BASE + '/en/' + suffix
-            if doc.alternates != expected or doc.lang != data['lang']:
-                ERRORS.append(f'{lang}/{suffix}: incorrect locale or hreflang destinations')
-            if page != 'home':
-                if [s['id'] for s in data[page]['sections']] != [s['id'] for s in locales['en'][page]['sections']]:
-                    ERRORS.append(f'{lang}/{page}: section parity mismatch')
     tree = ET.parse(ROOT / 'sitemap.xml')
     locations = tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-    if len(locations) != 10 or len({loc.text for loc in locations}) != 10:
-        ERRORS.append('Sitemap must contain 10 distinct public pages')
+    if len(locations) != len(public_urls) or {loc.text for loc in locations} != public_urls:
+        ERRORS.append('Sitemap must list every public page exactly once')
     if ERRORS:
         raise SystemExit('\n'.join(ERRORS))
-    print('PASS: 11 HTML pages; links and anchors; 3-language parity; canonical/hreflang metadata; 10 sitemap URLs; no scripts or iframes.')
+    print(f'PASS: {len(docs)} HTML pages, {len(locales)} locales, translations, menus, links, anchors, canonical/hreflang and {len(locations)} sitemap URLs.')
 
 
 if __name__ == '__main__':
